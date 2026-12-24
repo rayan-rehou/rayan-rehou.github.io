@@ -541,6 +541,9 @@ body.locked{overflow:hidden}
 .capstat.ok{color:var(--signal)}.capstat.err{color:#dc2626}
 .capfail{display:flex;gap:6px;align-items:center;font-size:12px;margin-top:10px;color:var(--muted)}
 .capphone .bbtns button:disabled{opacity:.45;cursor:not-allowed}
+.panobox{position:relative;height:240px;border-radius:12px;overflow:hidden;cursor:grab;touch-action:none;user-select:none;border:1px solid var(--line,rgba(127,127,127,.3));background-repeat:repeat-x}
+.panobox:active{cursor:grabbing}
+.panohud{position:absolute;left:10px;bottom:10px;font-family:var(--f-mono);font-size:11px;padding:3px 8px;border-radius:999px;background:rgba(15,23,42,.65);color:#fff}
 .pill.lvl{color:#fff;border:0}
 @media (max-width:860px){.xsim{grid-template-columns:1fr}.xcode{max-height:300px}}
 @media (prefers-reduced-motion:reduce){.sonar path{animation:none;opacity:.6}}
@@ -768,6 +771,7 @@ const CATS=[
 {id:'python',ic:'🐍',en:['Python Practice','Smaller Python programs I built to practise and learn.'],fr:['Pratique en Python','De plus petits programmes Python créés pour m’exercer et apprendre.']}
 ];
 const META={
+panoview:{cat:'mobile',lvl:'practice',art:['🌐','360°'],has:['try','code'],en:'Android app that shows a 360° photo you can look around in by dragging, with pinch or scroll to zoom.',fr:'Application Android qui affiche une photo à 360° qu’on peut explorer en la faisant glisser, avec zoom par pincement ou molette.'},
 capcam:{cat:'mobile',lvl:'practice',art:['📱','Android'],has:['try','code'],en:'Android app that takes a photo with the phone camera and simulates uploading it, with loading, error and retry states.',fr:'Application Android qui prend une photo avec la caméra du téléphone et simule son envoi, avec des états de chargement, d’erreur et de nouvelle tentative.'},
 jogctl:{cat:'rover',img:'joystick-motor-poster.webp',has:['video','sim','code'],en:'A joystick that drives a stepper motor with a dead zone, speed control, angle tracking and ±180° limits.',fr:'Un joystick qui pilote un moteur pas à pas avec zone morte, contrôle de vitesse, suivi d’angle et limites à ±180°.'},
 pidsim:{cat:'rover',art:['🤖','PID · uORover'],has:['sim','code'],en:'A fake motor I coded in Python and C++ to learn PID before tuning the real rover arm.',fr:'Un moteur simulé, codé en Python et en C++, pour apprendre le PID avant de régler le vrai bras du rover.'},
@@ -804,9 +808,13 @@ const P=[
  en:{t:'Live Premier League Analytics Dashboard',s:'A live Python dashboard for the 2026/27 Premier League season: it downloads the latest results every 6 hours and compares team performance. The video walks through the live app.',p:['Built a Python app that downloads the live 2026/27 Premier League season from Football-Data.co.uk every 6 hours, so the stats keep up as matches are played.','Stored and queried the match data in SQLite with SQL, after cleaning and preparing it with Pandas.','Deployed an interactive Streamlit dashboard with team comparisons, head-to-head results, and scoring trends.','Handles a season in progress: it shows how many matches have been played so far, and says when two clubs haven’t played each other yet.'],l:[['Open the live dashboard','https://rayan-rehou-football-analytics.streamlit.app/'],['Source on GitHub','https://github.com/rayan-rehou/football-analytics-dashboard']],n:''},
  fr:{t:'Tableau de bord analytique de la Premier League en direct',s:'Un tableau de bord Python en direct pour la saison 2026-2027 de la Premier League : il télécharge les derniers résultats toutes les 6 heures et compare la performance des équipes. La vidéo présente l’application en ligne.',p:['Application Python qui télécharge la saison 2026-2027 de la Premier League depuis Football-Data.co.uk toutes les 6 heures, pour que les statistiques suivent les matchs joués.','Stockage et requêtes des données dans SQLite avec SQL, après nettoyage et préparation avec Pandas.','Déploiement d’un tableau de bord Streamlit interactif : comparaisons d’équipes, confrontations directes et tendances des buts.','Gère une saison en cours : il affiche le nombre de matchs joués jusqu’ici et indique quand deux clubs ne se sont pas encore affrontés.'],l:[['Ouvrir le tableau de bord','https://rayan-rehou-football-analytics.streamlit.app/'],['Code sur GitHub','https://github.com/rayan-rehou/football-analytics-dashboard']],n:''},
  tags:['Python','Pandas','SQLite','SQL','Streamlit']},
+{id:'panoview',st:'built',code:'React · Three.js | 2026',
+ en:{t:'360° Panorama Viewer',s:'Android app that shows a 360° photo you can look around in by dragging, with pinch or scroll to zoom.',p:['Wraps a 360° photo on the inside of a 3D sphere with Three.js.','One finger or the mouse turns the view, and two fingers pinch to zoom.','The mouse wheel zooms on a computer.','Runs on Android through Capacitor.'],l:[['Code on GitHub','https://github.com/rayan-rehou/panorama-viewer-practice']],n:'Photo: Spiaggia di Mondello from Poly Haven (CC0).'},
+ fr:{t:'Visionneuse de panoramas 360°',s:'Application Android qui affiche une photo à 360° qu’on peut explorer en la faisant glisser, avec zoom par pincement ou molette.',p:['Applique une photo à 360° à l’intérieur d’une sphère 3D avec Three.js.','Un doigt ou la souris fait tourner la vue, et deux doigts permettent de zoomer.','La molette zoome sur ordinateur.','Fonctionne sur Android avec Capacitor.'],l:[['Code sur GitHub','https://github.com/rayan-rehou/panorama-viewer-practice']],n:'Photo : Spiaggia di Mondello, de Poly Haven (CC0).'},
+ tags:['React','TypeScript','Vite','Three.js','Capacitor','Android Studio']},
 {id:'capcam',st:'built',code:'React · Capacitor | 2026',
- en:{t:'Capacitor Camera Practice',s:'Android app that takes a photo with the phone camera and simulates uploading it, with loading, error and retry states.',p:['Opens the device camera using the Capacitor Camera plugin.','Shows the photo in the app right after it is taken.','Simulates an upload that can succeed or fail, with a Retry button when it fails.','Runs on Android through Android Studio.'],l:[['Code on GitHub','https://github.com/rayan-rehou/capacitor-camera-practice']],n:'Practice project. The upload is simulated, no server yet.'},
- fr:{t:'Application caméra avec Capacitor',s:'Application Android qui prend une photo avec la caméra du téléphone et simule son envoi, avec des états de chargement, d’erreur et de nouvelle tentative.',p:['Ouvre la caméra de l’appareil avec le plugin Camera de Capacitor.','Affiche la photo dans l’application dès qu’elle est prise.','Simule un envoi qui peut réussir ou échouer, avec un bouton pour réessayer en cas d’échec.','Fonctionne sur Android avec Android Studio.'],l:[['Code sur GitHub','https://github.com/rayan-rehou/capacitor-camera-practice']],n:'Projet de pratique. L’envoi est simulé, sans serveur pour l’instant.'},
+ en:{t:'Capacitor Camera Practice',s:'Android app that takes a photo with the phone camera and simulates uploading it, with loading, error and retry states.',p:['Opens the device camera using the Capacitor Camera plugin.','Shows the photo in the app right after it is taken.','Simulates an upload that can succeed or fail, with a Retry button when it fails.','Runs on Android through Android Studio.'],l:[['Code on GitHub','https://github.com/rayan-rehou/capacitor-camera-practice']],n:'The upload is simulated, no server yet.'},
+ fr:{t:'Application caméra avec Capacitor',s:'Application Android qui prend une photo avec la caméra du téléphone et simule son envoi, avec des états de chargement, d’erreur et de nouvelle tentative.',p:['Ouvre la caméra de l’appareil avec le plugin Camera de Capacitor.','Affiche la photo dans l’application dès qu’elle est prise.','Simule un envoi qui peut réussir ou échouer, avec un bouton pour réessayer en cas d’échec.','Fonctionne sur Android avec Android Studio.'],l:[['Code sur GitHub','https://github.com/rayan-rehou/capacitor-camera-practice']],n:'L’envoi est simulé, sans serveur pour l’instant.'},
  tags:['React','TypeScript','Vite','Capacitor','Android Studio']},
 {id:'smartlight',st:'built',code:'ESP32 / C++ | 2026',
  en:{t:'Sensor-Triggered Traffic Light Controller',s:'A main street and a side street on a real breadboard. The main street stays green until an ultrasonic sensor sees a car waiting on the side street. Then it beeps, shows a message on an LCD, and runs a safe light cycle.',p:['Built a 2-street intersection with 6 LEDs, an HC-SR04 ultrasonic sensor, an active buzzer and a 16×2 I2C LCD on an ESP32.','Programmed the cycle in C++: car within 5 cm → 2 beeps → main yellow → all red → side green → side yellow → all red → main green for at least 10 s.','Debugged the hardware and code: an I2C pin conflict, a blank LCD on 3.3 V, LCD flicker and merged beeps.'],l:[['Code on GitHub','https://github.com/rayan-rehou/ESP32-Projects/tree/main/sensor-triggered-traffic-light-controller']],n:''},
@@ -1785,6 +1793,43 @@ WIDGETS.wifi=box=>{
   cleanups.push(()=>clearInterval(timer));
 };
 
+WIDGETS.panoview=box=>{
+  const fr=lang==='fr';
+  const T0=fr?{dir:['N','NE','E','SE','S','SO','O','NO'],zoom:'zoom',cap:'Une version simplifiée dans le navigateur : faites glisser pour regarder autour, utilisez la molette ou pincez pour zoomer. La vraie application utilise Three.js et une photo à 360°.'}
+          :{dir:['N','NE','E','SE','S','SW','W','NW'],zoom:'zoom',cap:'A simplified browser version: drag to look around, scroll or pinch to zoom. The real app uses Three.js and a 360° photo.'};
+  const W0=1200;
+  const layers=['radial-gradient(circle at 12% 22%,#fff7c2 0 14px,#fde68a 15px 22px,transparent 23px)',
+    'radial-gradient(ellipse 60px 16px at 38% 24%,rgba(255,255,255,.9) 60%,transparent 62%)',
+    'radial-gradient(ellipse 80px 18px at 72% 18%,rgba(255,255,255,.85) 60%,transparent 62%)',
+    'radial-gradient(ellipse 120px 40px at 55% 58%,#475569 0 55%,transparent 57%)',
+    'radial-gradient(ellipse 200px 60px at 88% 60%,#64748b 0 55%,transparent 57%)',
+    'radial-gradient(circle at 25% 74%,#ef4444 0 10px,transparent 11px)',
+    'radial-gradient(circle at 63% 78%,#f97316 0 10px,transparent 11px)',
+    'linear-gradient(to bottom,#38bdf8 0%,#bae6fd 52%,#0ea5e9 52%,#0369a1 66%,#fde68a 66%,#facc15 100%)'];
+  const pano=el('div',{class:'panobox','aria-label':fr?'Panorama interactif':'Interactive panorama',role:'img'});
+  pano.style.backgroundImage=layers.join(',');
+  const hud=el('span',{class:'panohud'});
+  pano.append(hud);
+  let yaw=0,zoom=1,drag=null;const pts=new Map();let pinch=null;
+  function draw(){
+    const w=W0*zoom;
+    pano.style.backgroundSize=w+'px '+(100*zoom)+'%';
+    pano.style.backgroundPosition=(-(yaw/360)*w)+'px '+(50)+'%';
+    const deg=((Math.round(yaw)%360)+360)%360;
+    hud.textContent=T0.dir[Math.round(deg/45)%8]+' · '+deg+'° · '+T0.zoom+' '+zoom.toFixed(1)+'×';
+  }
+  const clampZ=z=>Math.min(2.5,Math.max(1,z));
+  pano.addEventListener('pointerdown',e=>{pano.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:zoom}}else{drag={x:e.clientX,yaw}}});
+  pano.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===2&&pinch){const [a,b]=[...pts.values()];zoom=clampZ(pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d);draw();return}
+    if(drag){yaw=drag.yaw-(e.clientX-drag.x)*(360/(W0*zoom))*1.6;draw()}});
+  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(pts.size===0)drag=null;else{const p=[...pts.values()][0];drag={x:p.x,yaw}}};
+  pano.addEventListener('pointerup',up);pano.addEventListener('pointercancel',up);
+  pano.addEventListener('wheel',e=>{e.preventDefault();zoom=clampZ(zoom*(e.deltaY<0?1.1:1/1.1));draw()},{passive:false});
+  box.append(el('div',{style:'margin-top:16px'},pano),el('p',{class:'cap'},T0.cap));
+  draw();
+};
 WIDGETS.capcam=box=>{
   const fr=lang==='fr';
   const L=fr?{take:'Prendre une photo',retake:'Reprendre la photo',up:'Envoyer',sending:'Envoi en cours…',ok:'Photo envoyée ✓',err:'Échec de l’envoi. Réessayez.',retry:'Réessayer',none:'Aucune photo pour l’instant. Appuyez sur « Prendre une photo ».',ready:'Photo prête à être envoyée',fail:'Faire échouer le prochain envoi',cap:'Une reconstitution du fonctionnement de l’application dans votre navigateur : prenez une photo, puis essayez l’envoi simulé.'}
