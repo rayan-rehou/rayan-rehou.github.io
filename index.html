@@ -541,8 +541,10 @@ body.locked{overflow:hidden}
 .capstat.ok{color:var(--signal)}.capstat.err{color:#dc2626}
 .capfail{display:flex;gap:6px;align-items:center;font-size:12px;margin-top:10px;color:var(--muted)}
 .capphone .bbtns button:disabled{opacity:.45;cursor:not-allowed}
-.panobox{position:relative;height:240px;border-radius:12px;overflow:hidden;cursor:grab;touch-action:none;user-select:none;border:1px solid var(--line,rgba(127,127,127,.3));background-repeat:repeat-x}
+.panobox{position:relative;height:clamp(260px,45vw,380px);border-radius:12px;overflow:hidden;cursor:grab;touch-action:none;user-select:none;border:1px solid var(--line,rgba(127,127,127,.3));background-repeat:repeat-x}
 .panobox:active{cursor:grabbing}
+.panobox canvas{touch-action:none}
+.panoreset{position:absolute;right:10px;bottom:10px;font-family:var(--f-mono);font-size:11px;padding:4px 10px;border-radius:999px;border:0;background:rgba(15,23,42,.65);color:#fff;cursor:pointer}
 .panohud{position:absolute;left:10px;bottom:10px;font-family:var(--f-mono);font-size:11px;padding:3px 8px;border-radius:999px;background:rgba(15,23,42,.65);color:#fff}
 .pill.lvl{color:#fff;border:0}
 @media (max-width:860px){.xsim{grid-template-columns:1fr}.xcode{max-height:300px}}
@@ -771,7 +773,7 @@ const CATS=[
 {id:'python',ic:'🐍',en:['Python Practice','Smaller Python programs I built to practise and learn.'],fr:['Pratique en Python','De plus petits programmes Python créés pour m’exercer et apprendre.']}
 ];
 const META={
-panoview:{cat:'mobile',lvl:'practice',art:['🌐','360°'],has:['try','code'],en:'Android app that shows a 360° photo you can look around in by dragging, with pinch or scroll to zoom.',fr:'Application Android qui affiche une photo à 360° qu’on peut explorer en la faisant glisser, avec zoom par pincement ou molette.'},
+panoview:{cat:'mobile',lvl:'practice',img:'panorama-poster.webp',art:['🌐','360°'],has:['try','code'],en:'Android app that shows a 360° photo you can look around in by dragging, with pinch or scroll to zoom.',fr:'Application Android qui affiche une photo à 360° qu’on peut explorer en la faisant glisser, avec zoom par pincement ou molette.'},
 capcam:{cat:'mobile',lvl:'practice',art:['📱','Android'],has:['try','code'],en:'Android app that takes a photo with the phone camera and simulates uploading it, with loading, error and retry states.',fr:'Application Android qui prend une photo avec la caméra du téléphone et simule son envoi, avec des états de chargement, d’erreur et de nouvelle tentative.'},
 jogctl:{cat:'rover',img:'joystick-motor-poster.webp',has:['video','sim','code'],en:'A joystick that drives a stepper motor with a dead zone, speed control, angle tracking and ±180° limits.',fr:'Un joystick qui pilote un moteur pas à pas avec zone morte, contrôle de vitesse, suivi d’angle et limites à ±180°.'},
 pidsim:{cat:'rover',art:['🤖','PID · uORover'],has:['sim','code'],en:'A fake motor I coded in Python and C++ to learn PID before tuning the real rover arm.',fr:'Un moteur simulé, codé en Python et en C++, pour apprendre le PID avant de régler le vrai bras du rover.'},
@@ -1795,40 +1797,54 @@ WIDGETS.wifi=box=>{
 
 WIDGETS.panoview=box=>{
   const fr=lang==='fr';
-  const T0=fr?{dir:['N','NE','E','SE','S','SO','O','NO'],zoom:'zoom',cap:'Une version simplifiée dans le navigateur : faites glisser pour regarder autour, utilisez la molette ou pincez pour zoomer. La vraie application utilise Three.js et une photo à 360°.'}
-          :{dir:['N','NE','E','SE','S','SW','W','NW'],zoom:'zoom',cap:'A simplified browser version: drag to look around, scroll or pinch to zoom. The real app uses Three.js and a 360° photo.'};
-  const W0=1200;
-  const layers=['radial-gradient(circle at 12% 22%,#fff7c2 0 14px,#fde68a 15px 22px,transparent 23px)',
-    'radial-gradient(ellipse 60px 16px at 38% 24%,rgba(255,255,255,.9) 60%,transparent 62%)',
-    'radial-gradient(ellipse 80px 18px at 72% 18%,rgba(255,255,255,.85) 60%,transparent 62%)',
-    'radial-gradient(ellipse 120px 40px at 55% 58%,#475569 0 55%,transparent 57%)',
-    'radial-gradient(ellipse 200px 60px at 88% 60%,#64748b 0 55%,transparent 57%)',
-    'radial-gradient(circle at 25% 74%,#ef4444 0 10px,transparent 11px)',
-    'radial-gradient(circle at 63% 78%,#f97316 0 10px,transparent 11px)',
-    'linear-gradient(to bottom,#38bdf8 0%,#bae6fd 52%,#0ea5e9 52%,#0369a1 66%,#fde68a 66%,#facc15 100%)'];
-  const pano=el('div',{class:'panobox','aria-label':fr?'Panorama interactif':'Interactive panorama',role:'img'});
-  pano.style.backgroundImage=layers.join(',');
-  const hud=el('span',{class:'panohud'});
-  pano.append(hud);
-  let yaw=0,zoom=1,drag=null;const pts=new Map();let pinch=null;
+  const L=fr?{dir:['N','NE','E','SE','S','SO','O','NO'],load:'Chargement de la photo 360°…',nogl:'Votre navigateur ne prend pas en charge WebGL, donc la vue 3D ne peut pas s’afficher ici.',err:'La photo n’a pas pu être chargée.',reset:'Recentrer',cap:'Faites glisser pour regarder dans toutes les directions, y compris en haut et en bas. Utilisez la molette ou pincez pour zoomer. Rendu en 3D avec WebGL dans votre navigateur, avec la même photo à 360° que l’application.'}
+         :{dir:['N','NE','E','SE','S','SW','W','NW'],load:'Loading the 360° photo…',nogl:'Your browser does not support WebGL, so the 3D view can’t be shown here.',err:'The photo could not be loaded.',reset:'Recenter',cap:'Drag to look in any direction, including up and down. Scroll or pinch to zoom. Rendered in 3D with WebGL in your browser, using the same 360° photo as the app.'};
+  const cv=el('canvas',{style:'display:block;width:100%;height:100%'});
+  const hud=el('span',{class:'panohud'},L.load);
+  const btn=el('button',{type:'button',class:'panoreset'},L.reset);
+  const pano=el('div',{class:'panobox','aria-label':fr?'Visionneuse 360° interactive':'Interactive 360° viewer',role:'img'},cv,hud,btn);
+  box.append(el('div',{style:'margin-top:16px'},pano),el('p',{class:'cap'},L.cap));
+  const gl=cv.getContext('webgl',{antialias:false,preserveDrawingBuffer:false});
+  if(!gl){hud.textContent=L.nogl;return}
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+  const prog=gl.createProgram();
+  gl.attachShader(prog,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}'));
+  gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,'precision highp float;varying vec2 v;uniform sampler2D t;uniform float yaw,pitch,f,asp;void main(){vec3 d=normalize(vec3(v.x*asp*f,v.y*f,-1.));float cp=cos(pitch),sp=sin(pitch);d=vec3(d.x,d.y*cp-d.z*sp,d.y*sp+d.z*cp);float cy=cos(yaw),sy=sin(yaw);d=vec3(d.x*cy+d.z*sy,d.y,-d.x*sy+d.z*cy);float lon=atan(d.x,-d.z);float lat=asin(clamp(d.y,-1.,1.));gl_FragColor=texture2D(t,vec2(fract(lon/6.2831853+.5),.5-lat/3.1415927));}'));
+  gl.linkProgram(prog);gl.useProgram(prog);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const pl=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,2,gl.FLOAT,false,0,0);
+  const U={};['yaw','pitch','f','asp'].forEach(k=>U[k]=gl.getUniformLocation(prog,k));
+  const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+  [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(([a,b])=>gl.texParameteri(gl.TEXTURE_2D,a,b));
+  let yaw=0,pitch=0,fov=75,ready=false,auto=!reduce,raf=0,last=0;
+  const clampF=x=>Math.min(100,Math.max(30,x)),clampP=x=>Math.min(1.45,Math.max(-1.45,x));
+  function size(){const r=Math.min(devicePixelRatio||1,2);const w=Math.round(cv.clientWidth*r),h=Math.round(cv.clientHeight*r);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h)}
   function draw(){
-    const w=W0*zoom;
-    pano.style.backgroundSize=w+'px '+(100*zoom)+'%';
-    pano.style.backgroundPosition=(-(yaw/360)*w)+'px '+(50)+'%';
-    const deg=((Math.round(yaw)%360)+360)%360;
-    hud.textContent=T0.dir[Math.round(deg/45)%8]+' · '+deg+'° · '+T0.zoom+' '+zoom.toFixed(1)+'×';
+    if(!ready)return;size();
+    gl.uniform1f(U.yaw,yaw);gl.uniform1f(U.pitch,pitch);gl.uniform1f(U.f,Math.tan(fov*Math.PI/360));gl.uniform1f(U.asp,cv.width/cv.height);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    const deg=((Math.round(yaw*180/Math.PI)%360)+360)%360;
+    hud.textContent=L.dir[Math.round(deg/45)%8]+' · '+deg+'° · '+Math.round(fov)+'° FOV';
   }
-  const clampZ=z=>Math.min(2.5,Math.max(1,z));
-  pano.addEventListener('pointerdown',e=>{pano.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:zoom}}else{drag={x:e.clientX,yaw}}});
+  function loop(t){raf=0;if(auto&&ready){yaw+=(last?Math.min(t-last,50):16)*0.00008;last=t;draw();raf=requestAnimationFrame(loop)}}
+  const kick=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
+  const stopAuto=()=>{auto=false;if(raf){cancelAnimationFrame(raf);raf=0}};
+  const img=new Image();
+  img.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);ready=true;draw();if(auto)raf=requestAnimationFrame(loop)};
+  img.onerror=()=>{hud.textContent=L.err};
+  img.src='panorama-mondello.jpg';
+  const pts=new Map();let drag=null,pinch=null;
+  pano.addEventListener('pointerdown',e=>{if(e.target===btn)return;stopAuto();pano.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),f:fov}}else drag={x:e.clientX,y:e.clientY,yaw,pitch}});
   pano.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    if(pts.size===2&&pinch){const [a,b]=[...pts.values()];zoom=clampZ(pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d);draw();return}
-    if(drag){yaw=drag.yaw-(e.clientX-drag.x)*(360/(W0*zoom))*1.6;draw()}});
-  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(pts.size===0)drag=null;else{const p=[...pts.values()][0];drag={x:p.x,yaw}}};
+    if(pts.size===2&&pinch){const [a,b]=[...pts.values()];fov=clampF(pinch.f*pinch.d/Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)));kick();return}
+    if(drag){const k=(fov*Math.PI/180)/cv.clientHeight;yaw=drag.yaw-(e.clientX-drag.x)*k;pitch=clampP(drag.pitch+(e.clientY-drag.y)*k);kick()}});
+  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(pts.size===0)drag=null;else{const p=[...pts.values()][0];drag={x:p.x,y:p.y,yaw,pitch}}};
   pano.addEventListener('pointerup',up);pano.addEventListener('pointercancel',up);
-  pano.addEventListener('wheel',e=>{e.preventDefault();zoom=clampZ(zoom*(e.deltaY<0?1.1:1/1.1));draw()},{passive:false});
-  box.append(el('div',{style:'margin-top:16px'},pano),el('p',{class:'cap'},T0.cap));
-  draw();
+  pano.addEventListener('wheel',e=>{e.preventDefault();stopAuto();fov=clampF(fov*(e.deltaY>0?1.08:1/1.08));kick()},{passive:false});
+  btn.addEventListener('click',()=>{stopAuto();yaw=0;pitch=0;fov=75;kick()});
+  const ro=new ResizeObserver(()=>kick());ro.observe(pano);
+  cleanups.push(()=>{if(raf)cancelAnimationFrame(raf);ro.disconnect();const ext=gl.getExtension('WEBGL_lose_context');if(ext)ext.loseContext()});
 };
 WIDGETS.capcam=box=>{
   const fr=lang==='fr';
