@@ -7,7 +7,7 @@
 <meta name="description" content="Rayan Rehou, Computer Engineering student at the University of Ottawa. A collection of my projects: ESP32 builds filmed on real hardware, Python programs that run in the browser, course projects and more.">
 <meta property="og:title" content="Rayan Rehou | Computer Engineering">
 <meta property="og:description" content="My projects, organised: ESP32 builds, Python programs you can run, course projects and more.">
-<meta property="og:image" content="premier-league-live-poster.webp">
+<meta property="og:image" content="premier-league-ai-poster.webp">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMxZjRlOGMiLz48cGF0aCBkPSJNMTcgNDdWMTdoMTVjNyAwIDExIDQgMTEgMTAgMCA1LTMgOC03IDlsOCAxMWgtOGwtNy0xMGgtNXYxMHptNy0xNmg3YzMgMCA1LTEgNS00cy0yLTQtNS00aC03eiIgZmlsbD0iI2Y0ZjVmNiIvPjwvc3ZnPgo=" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -789,7 +789,7 @@ studyhub:{cat:'course',art:['📱','Android · SEG 2105'],has:['try'],en:'A team
 cpu:{cat:'course',art:['💾','8-bit CPU · FPGA'],has:['sim'],en:'A full 8-bit CPU in Quartus that runs a Fibonacci program.',fr:'Un processeur 8 bits complet dans Quartus qui exécute un programme Fibonacci.'},
 alu:{cat:'course',art:['🧮','4-bit ALU · FPGA'],has:['sim'],en:'A 4-bit ALU and a modulo-60 counter, designed in Quartus and tested on an FPGA board.',fr:'Une UAL 4 bits et un compteur modulo 60, conçus dans Quartus et testés sur une carte FPGA.'},
 circuits:{cat:'course',art:['〰️','RC · Multisim'],has:['calc'],en:'Circuit labs in Multisim and on the bench, with an RC filter you can tune.',fr:'Laboratoires de circuits dans Multisim et sur le banc, avec un filtre RC à régler.'},
-football:{cat:'personal',img:'premier-league-live-poster.webp',has:['video','live'],en:'A live Premier League stats dashboard in Python, SQL and Streamlit, refreshed every 6 hours, with an AI box that answers questions in plain English.',fr:'Un tableau de bord en direct des statistiques de la Premier League, en Python, SQL et Streamlit, mis à jour toutes les 6 heures, avec une IA qui répond aux questions en langage courant.'},
+football:{cat:'personal',img:'premier-league-ai-poster.webp',has:['video','live'],en:'A live Premier League stats dashboard in Python, SQL and Streamlit, refreshed every 6 hours, with an AI box that answers questions in plain English.',fr:'Un tableau de bord en direct des statistiques de la Premier League, en Python, SQL et Streamlit, mis à jour toutes les 6 heures, avec une IA qui répond aux questions en langage courant.'},
 gesture:{cat:'python',art:['✋','21 landmarks'],has:['try'],en:'Built to explore computer vision: real-time hand tracking from a webcam.',fr:'Pour explorer la vision par ordinateur : suivi de la main en temps réel à la webcam.'}
 };
 const P=[
@@ -1868,8 +1868,8 @@ WIDGETS.capcam=box=>{
   sync();
 };
 WIDGETS.football=box=>{
-  box.append(el('div',{class:'video'},el('video',{controls:true,preload:'metadata',playsinline:true,muted:true,poster:'premier-league-live-poster.webp','aria-label':lang==='fr'?'Présentation du tableau de bord en direct':'Live Premier League Analytics Dashboard walkthrough video'},el('source',{src:'premier-league-live-demo.mp4',type:'video/mp4'}))),
-    el('p',{class:'cap'},lang==='fr'?'Filmé sur l’application en ligne · 0:33 · sans son · comparaisons de clubs, confrontations directes, tendances des buts':'Filmed on the live app · 0:33 · no sound · club comparisons, head-to-head results, scoring trends'));
+  box.append(el('div',{class:'video'},el('video',{controls:true,preload:'metadata',playsinline:true,muted:true,poster:'premier-league-ai-poster.webp','aria-label':lang==='fr'?'Démo du tableau de bord analytique de la Premier League propulsé par l’IA':'AI-Powered Premier League Analytics Dashboard demo video'},el('source',{src:'premier-league-ai-demo.mp4',type:'video/mp4'}))),
+    el('p',{class:'cap'},lang==='fr'?'Capturé sur l’application en ligne · 0:22 · sans son · visite du tableau de bord, puis une question à l’IA et le SQL qu’elle a écrit':'Captured from the live app · 0:22 · no sound · a tour of the dashboard, then an AI question and the SQL it wrote'));
 };
 
 const aluState={a:5,b:3,op:'ADD',cnt:0,run:false};
