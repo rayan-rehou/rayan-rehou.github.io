@@ -766,7 +766,8 @@ lvl_basic:'Version 1',lvl_adv:'Version 2',lvl_practice:'Pratique',h_video:'▶ V
 const CATS=[
 {id:'personal',ic:'⭐',en:['Personal Projects','Bigger, complete projects with a real goal, designed and built from start to finish.'],fr:['Projets personnels','Des projets plus grands et complets, avec un vrai objectif, conçus et réalisés du début à la fin.']},
 {id:'esp32',ic:'🔌',en:['ESP32 Projects','Hardware builds with the ESP32 microcontroller, sensors and displays.'],fr:['Projets ESP32','Des projets matériels avec le microcontrôleur ESP32, des capteurs et des écrans.']},
-{id:'team',ic:'🛠️',en:['Practice Projects','My software for the uOttawa Mars Rover team, plus smaller mobile and Python projects I built to practise and learn.'],fr:['Projets de pratique','Mon logiciel pour l’équipe du rover martien d’uOttawa, et de plus petits projets mobiles et Python créés pour m’exercer et apprendre.']},
+{id:'python',ic:'🐍',en:['Python Mini Projects','Smaller Python programs I built to practise and learn.'],fr:['Mini-projets Python','De plus petits programmes Python créés pour m’exercer et apprendre.']},
+{id:'team',ic:'🛠️',en:['Practice Projects','My software for the uOttawa Mars Rover team, plus smaller mobile projects I built to practise and learn.'],fr:['Projets de pratique','Mon logiciel pour l’équipe du rover martien d’uOttawa, et de plus petits projets mobiles créés pour m’exercer et apprendre.']},
 {id:'course',ic:'🎓',en:['Course projects','Hardware design and lab work from my uOttawa courses.'],fr:['Projets de cours','Conception matérielle et laboratoires de mes cours à l’Université d’Ottawa.']},
 ];
 const META={
@@ -781,13 +782,13 @@ smartlight:{cat:'esp32',img:'smart-traffic-light-poster.webp',has:['video','sim'
 led:{cat:'esp32',lvl:'practice',img:'led-animation-real-poster.webp',has:['video','sim','code'],en:'8 LEDs, 3 buttons and two light animations, picked with a button or from the computer.',fr:'8 DEL, 3 boutons et deux animations, choisies avec un bouton ou depuis l’ordinateur.'},
 wifi:{cat:'esp32',lvl:'practice',img:'wifi-led-poster.webp',has:['video','try'],en:'An ESP32 that hosts its own Wi-Fi network and web page to control an LED from a phone.',fr:'Un ESP32 qui crée son propre réseau Wi-Fi et sa page web pour commander une DEL depuis un téléphone.'},
 traffic:{cat:'esp32',lvl:'practice',img:'traffic-light-real-poster.webp',has:['video','sim'],en:'One light, an ON and an OFF button, and a timed sequence.',fr:'Un seul feu, un bouton ON et un bouton OFF, et une séquence minutée.'},
-pymini:{cat:'team',art:['🐍','>_ python3'],has:['run'],en:'Nine small terminal programs: managers, trackers and games. Four run right here.',fr:'Neuf petits programmes en terminal : gestionnaires, outils et jeux. Quatre fonctionnent ici.'},
+pymini:{cat:'python',art:['🐍','>_ python3'],has:['run'],en:'Nine small terminal programs: managers, trackers and games. Four run right here.',fr:'Neuf petits programmes en terminal : gestionnaires, outils et jeux. Quatre fonctionnent ici.'},
 studyhub:{cat:'course',art:['📱','Android · SEG 2105'],has:['try'],en:'A team Android app for courses and tasks. I built the edit, complete and delete features.',fr:'Une application Android d’équipe pour les cours et les tâches. J’ai fait modifier, terminer et supprimer.'},
 cpu:{cat:'course',art:['💾','8-bit CPU · FPGA'],has:['sim'],en:'A full 8-bit CPU in Quartus that runs a Fibonacci program.',fr:'Un processeur 8 bits complet dans Quartus qui exécute un programme Fibonacci.'},
 alu:{cat:'course',art:['🧮','4-bit ALU · FPGA'],has:['sim'],en:'A 4-bit ALU and a modulo-60 counter, designed in Quartus and tested on an FPGA board.',fr:'Une UAL 4 bits et un compteur modulo 60, conçus dans Quartus et testés sur une carte FPGA.'},
 circuits:{cat:'course',art:['〰️','RC · Multisim'],has:['calc'],en:'Circuit labs in Multisim and on the bench, with an RC filter you can tune.',fr:'Laboratoires de circuits dans Multisim et sur le banc, avec un filtre RC à régler.'},
 football:{cat:'personal',img:'premier-league-ai-poster.webp',has:['video','live'],en:'A live Premier League stats dashboard in Python, SQL and Streamlit, refreshed every 6 hours, with an AI box that answers questions in plain English.',fr:'Un tableau de bord en direct des statistiques de la Premier League, en Python, SQL et Streamlit, mis à jour toutes les 6 heures, avec une IA qui répond aux questions en langage courant.'},
-gesture:{cat:'team',art:['✋','21 landmarks'],has:['try'],en:'Built to explore computer vision: real-time hand tracking from a webcam.',fr:'Pour explorer la vision par ordinateur : suivi de la main en temps réel à la webcam.'}
+gesture:{cat:'python',art:['✋','21 landmarks'],has:['try'],en:'Built to explore computer vision: real-time hand tracking from a webcam.',fr:'Pour explorer la vision par ordinateur : suivi de la main en temps réel à la webcam.'}
 };
 const P=[
 {id:'iot',st:'wip',code:'ESP32 / IoT | 2026',
