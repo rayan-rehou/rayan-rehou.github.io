@@ -782,7 +782,15 @@ smartlight:{cat:'esp32',img:'smart-traffic-light-poster.webp',has:['video','sim'
 led:{cat:'esp32',lvl:'practice',img:'led-animation-real-poster.webp',has:['video','sim','code'],en:'8 LEDs, 3 buttons and two light animations, picked with a button or from the computer.',fr:'8 DEL, 3 boutons et deux animations, choisies avec un bouton ou depuis l’ordinateur.'},
 wifi:{cat:'esp32',lvl:'practice',img:'wifi-led-poster.webp',has:['video','try'],en:'An ESP32 that hosts its own Wi-Fi network and web page to control an LED from a phone.',fr:'Un ESP32 qui crée son propre réseau Wi-Fi et sa page web pour commander une DEL depuis un téléphone.'},
 traffic:{cat:'esp32',lvl:'practice',img:'traffic-light-real-poster.webp',has:['video','sim'],en:'One light, an ON and an OFF button, and a timed sequence.',fr:'Un seul feu, un bouton ON et un bouton OFF, et une séquence minutée.'},
-pymini:{cat:'python',art:['🐍','>_ python3'],has:['run'],en:'Nine small terminal programs: managers, trackers and games. Four run right here.',fr:'Neuf petits programmes en terminal : gestionnaires, outils et jeux. Quatre fonctionnent ici.'},
+pyschool:{cat:'python',art:['🏫','6-part form'],has:['code'],en:'A 6-part student form: courses, grades, textbooks, bus, activities, summary.',fr:'Un formulaire étudiant en 6 parties : cours, notes, manuels, autobus, activités, résumé.'},
+pyinv:{cat:'python',art:['📦','add · remove · list'],has:['run'],en:'Add, remove and list products with their quantities.',fr:'Ajouter, retirer et afficher des produits avec leurs quantités.'},
+pylib:{cat:'python',art:['📚','books & authors'],has:['run'],en:'Add, remove and list books with their authors.',fr:'Ajouter, retirer et afficher des livres avec leurs auteurs.'},
+pyexp:{cat:'python',art:['💵','$ total'],has:['run'],en:'Enter expenses until you type done, then see the list and the total.',fr:'Entrez des dépenses jusqu’à taper done, puis voyez la liste et le total.'},
+pycalc:{cat:'python',art:['🧮','+ − × ÷'],has:['run'],en:'Add, subtract, multiply or divide two numbers without crashing.',fr:'Additionner, soustraire, multiplier ou diviser deux nombres sans planter.'},
+pyquiz:{cat:'python',art:['✖️','10 questions'],has:['run'],en:'10 random multiplication questions (0 to 12) with a final score.',fr:'10 questions de multiplication aléatoires (0 à 12) avec un score final.'},
+pyguess:{cat:'python',art:['🔢','1 to 20 · 6 tries'],has:['run'],en:'Guess a number from 1 to 20 in 6 tries, with hints.',fr:'Devinez un nombre de 1 à 20 en 6 essais, avec des indices.'},
+pyrps:{cat:'python',art:['✊','vs computer'],has:['run'],en:'Play against the computer for as many rounds as you want.',fr:'Jouez contre l’ordinateur autant de manches que vous voulez.'},
+pypass:{cat:'python',art:['🔑','random password'],has:['run'],en:'Makes a random password with letters, digits and symbols.',fr:'Crée un mot de passe aléatoire avec lettres, chiffres et symboles.'},
 studyhub:{cat:'course',art:['📱','Android · SEG 2105'],has:['try'],en:'A team Android app for courses and tasks. I built the edit, complete and delete features.',fr:'Une application Android d’équipe pour les cours et les tâches. J’ai fait modifier, terminer et supprimer.'},
 cpu:{cat:'course',art:['💾','8-bit CPU · FPGA'],has:['sim'],en:'A full 8-bit CPU in Quartus that runs a Fibonacci program.',fr:'Un processeur 8 bits complet dans Quartus qui exécute un programme Fibonacci.'},
 alu:{cat:'course',art:['🧮','4-bit ALU · FPGA'],has:['sim'],en:'A 4-bit ALU and a modulo-60 counter, designed in Quartus and tested on an FPGA board.',fr:'Une UAL 4 bits et un compteur modulo 60, conçus dans Quartus et testés sur une carte FPGA.'},
@@ -839,10 +847,42 @@ const P=[
  en:{t:'Multi-Mode LED Animation',s:'8 LEDs on a real breadboard driven by an ESP32, with two light animations. Each mode is picked with a push button, or from a computer over USB serial. Watch the board, then run the simulation below.',p:['Wired 8 LEDs (blue, green, red, yellow, twice) and 3 push buttons to an ESP32 on a breadboard.','Programmed two animations in C++ (Arduino framework): a chase that runs from LED 1 to LED 8 and back, and a mirror pattern that moves in pairs from both ends to the middle.','Each mode can be chosen with a button or by sending 1, 2 or 0 from the computer over USB serial (115200 baud).'],l:[['Source on GitHub','https://github.com/rayan-rehou/ESP32-Projects/tree/main/multi-mode-led-animation']],n:'The simulation follows my code step by step (100 ms per step). Because the code uses delay(), the board only reads the buttons between two animation cycles, so a button has to be held until the cycle ends. Here, a click is remembered until loop() reads it.'},
  fr:{t:'Animation de DEL multimode',s:'8 DEL sur une vraie plaque d’essai, pilotées par un ESP32, avec deux animations lumineuses. Chaque mode se choisit avec un bouton-poussoir, ou depuis l’ordinateur par le port série USB. Regardez la vraie carte, puis lancez la simulation.',p:['Câblage de 8 DEL (bleue, verte, rouge, jaune, deux fois) et de 3 boutons-poussoirs sur un ESP32, sur une plaque d’essai.','Programmation de deux animations en C++ (Arduino) : une poursuite de la DEL 1 à la DEL 8 et retour, et un motif miroir qui avance par paires des deux bouts vers le centre.','Chaque mode se choisit avec un bouton ou en envoyant 1, 2 ou 0 depuis l’ordinateur par le port série USB (115200 bauds).'],l:[['Code sur GitHub','https://github.com/rayan-rehou/ESP32-Projects/tree/main/multi-mode-led-animation']],n:'La simulation suit mon code pas à pas (100 ms par étape). Comme le code utilise delay(), la carte ne lit les boutons qu’entre deux cycles d’animation : il faut donc garder le bouton enfoncé jusqu’à la fin du cycle. Ici, un clic est mémorisé jusqu’à ce que loop() le lise.'},
  tags:['ESP32','C++ (Arduino)','8 LEDs','INPUT_PULLDOWN','USB serial']},
-{id:'pymini',st:'built',code:'Python | terminal programs',
- en:{t:'Python Mini Projects',s:'Nine small terminal programs in Python: managers, trackers, games and tools. Four of them run right here: pick one and type your answers like in a real terminal.',p:['School Management System (written with Rami Rehou): course choice, grades and average, textbooks, school bus, activities and graduation roles, then a summary.','Inventory Manager and Library Manager: add, remove and list items with dictionaries and lists.','Expense Tracker, Password Generator and Calculator, with checks so letters in a number field show a message instead of crashing.','Games: Multiplication Quiz, Number Guessing Game and Rock Paper Scissors.'],l:[['All 9 programs on GitHub','https://github.com/rayan-rehou/Python-Mini-Projects']],n:'The browser versions are JavaScript copies of my Python programs, with the same prompts and rules.'},
- fr:{t:'Mini-projets Python',s:'Neuf petits programmes Python en terminal : gestionnaires, outils et jeux. Quatre d’entre eux fonctionnent ici : choisissez-en un et tapez vos réponses comme dans un vrai terminal.',p:['Système de gestion scolaire (écrit avec Rami Rehou) : choix de cours, notes et moyenne, manuels, autobus, activités et rôles de la cérémonie, puis un résumé.','Gestionnaire d’inventaire et de bibliothèque : ajouter, retirer et afficher des éléments avec des dictionnaires et des listes.','Suivi des dépenses, générateur de mots de passe et calculatrice, avec des vérifications : des lettres dans un champ numérique affichent un message au lieu de planter.','Jeux : quiz de multiplication, jeu de devinette et roche-papier-ciseaux.'],l:[['Les 9 programmes sur GitHub','https://github.com/rayan-rehou/Python-Mini-Projects']],n:'Les versions du navigateur sont des copies en JavaScript de mes programmes Python, avec les mêmes questions et règles. Les programmes sont en anglais.'},
- tags:['Python','Dictionaries','Lists','random','try / except']},
+{id:'pyschool',st:'built',code:'Python | terminal program',
+ en:{t:'School Management System',s:'A student form in six parts, written with Rami Rehou: course choice, grades and average, textbook borrowing, school bus, activities and graduation roles, then a summary of everything entered.',p:['Stores each part of the form in dictionaries and prints a full summary at the end.','Organized into functions.','Validates the answers the user types.'],l:[['Code on GitHub','https://github.com/rayan-rehou/Python-Mini-Projects/blob/HEAD/school_management_system.py']]},
+ fr:{t:'Système de gestion scolaire',s:'Un formulaire étudiant en six parties, écrit avec Rami Rehou : choix de cours, notes et moyenne, emprunt de manuels, autobus scolaire, activités et rôles de la cérémonie, puis un résumé de tout ce qui a été entré.',p:['Enregistre chaque partie du formulaire dans des dictionnaires et affiche un résumé complet à la fin.','Organisé en fonctions.','Vérifie les réponses tapées par l’utilisateur.'],l:[['Code sur GitHub','https://github.com/rayan-rehou/Python-Mini-Projects/blob/HEAD/school_management_system.py']]},
+ tags:['Python','Dictionaries','Functions','Input validation']},
+{id:'pyinv',st:'built',code:'Python | terminal program',
+ en:{t:'Inventory Manager',s:'A menu-driven stock manager: add products with a quantity, remove them, and list what is in stock. It runs right here.',p:['Stores the stock in a dictionary (product → quantity); adding an existing product increases its quantity.','A menu loop that runs until you choose Quit.','Checks that the quantity is a whole number before saving it.'],l:[['Code on GitHub','https://github.com/rayan-rehou/Python-Mini-Projects/blob/HEAD/inventory_manager.py']],n:'The browser version is a JavaScript copy of my Python program, with the same prompts and rules.'},
+ fr:{t:'Gestionnaire d’inventaire',s:'Un gestionnaire de stock avec menu : ajouter des produits avec une quantité, les retirer et afficher le stock. Il fonctionne ici.',p:['Enregistre le stock dans un dictionnaire (produit → quantité) ; ajouter un produit existant augmente sa quantité.','Une boucle de menu qui tourne jusqu’à ce qu’on choisisse Quit.','Vérifie que la quantité est un nombre entier avant de l’enregistrer.'],l:[['Code sur GitHub','https://github.com/rayan-rehou/Python-Mini-Projects/blob/HEAD/inventory_manager.py']],n:'La version navigateur est une copie en JavaScript de mon programme Python, avec les mêmes messages et règles.'},
+ tags:['Python','Dictionaries','Menu loop']},
+{id:'pylib',st:'built',code:'Python | terminal program',
+ en:{t:'Library Manager',s:'A small library catalogue: add books with their author, remove a book by its title, and list every book. It runs right here.',p:['Stores books as a list of dictionaries (title and author).','One function per action: add, remove and show.','Removing ignores upper and lower case, and empty titles or authors are refused.'],l:[['Code on GitHub','https://github.com/rayan-rehou/Python-Mini-Projects/blob/HEAD/library_manager.py']],n:'The browser version is a JavaScript copy of my Python program, with the same prompts and rules.'},
+ fr:{t:'Gestionnaire de bibliothèque',s:'Un petit catalogue de bibliothèque : ajouter des livres avec leur auteur, retirer un livre par son titre et afficher tous les livres. Il fonctionne ici.',p:['Enregistre les livres dans une liste de dictionnaires (titre et auteur).','Une fonction par action : ajouter, retirer et afficher.','Le retrait ignore les majuscules et minuscules, et les titres ou auteurs vides sont refusés.'],l:[['Code sur GitHub','https://github.com/rayan-rehou/Python-Mini-Projects/blob/HEAD/library_manager.py']],n:'La version navigateur est une copie en JavaScript de mon programme Python, avec les mêmes messages et règles.'},
+ tags:['Python','Lists of dictionaries','Functions']},
+{id:'pyexp',st:'built',code:'Python | terminal program',
+ en:{t:'Expense Tracker',s:'Type your expenses one by one, then type done to see every expense and the total. It runs right here.',p:['Saves each expense as a (name, amount) tuple in a list.','Uses try / except, so an amount that isn’t a number shows a message instead of crashing.','Prints the amounts with two decimals.'],l:[['Code on GitHub','https://github.com/rayan-rehou/Python-Mini-Projects/blob/HEAD/expense_tracker.py']],n:'The browser version is a JavaScript copy of my Python program, with the same prompts and rules.'},
+ fr:{t:'Suivi des dépenses',s:'Entrez vos dépenses une à une, puis tapez done pour voir chaque dépense et le total. Il fonctionne ici.',p:['Enregistre chaque dépense comme un tuple (nom, montant) dans une liste.','Utilise try / except : un montant qui n’est pas un nombre affiche un message au lieu de planter.','Affiche les montants avec deux décimales.'],l:[['Code sur GitHub','https://github.com/rayan-rehou/Python-Mini-Projects/blob/HEAD/expense_tracker.py']],n:'La version navigateur est une copie en JavaScript de mon programme Python, avec les mêmes messages et règles.'},
+ tags:['Python','Lists','Tuples','try / except']},
+{id:'pycalc',st:'built',code:'Python | terminal program',
+ en:{t:'Calculator',s:'Pick an operation, enter two numbers and get the result. It runs right here.',p:['Four operations from a numbered menu, with decimal numbers allowed.','Checks for division by zero before dividing.','Uses try / except, so letters in a number field show an error message.'],l:[['Code on GitHub','https://github.com/rayan-rehou/Python-Mini-Projects/blob/HEAD/calculator.py']],n:'The browser version is a JavaScript copy of my Python program, with the same prompts and rules.'},
+ fr:{t:'Calculatrice',s:'Choisissez une opération, entrez deux nombres et obtenez le résultat. Elle fonctionne ici.',p:['Quatre opérations dans un menu numéroté, nombres décimaux acceptés.','Vérifie la division par zéro avant de diviser.','Utilise try / except : des lettres dans un champ numérique affichent un message d’erreur.'],l:[['Code sur GitHub','https://github.com/rayan-rehou/Python-Mini-Projects/blob/HEAD/calculator.py']],n:'La version navigateur est une copie en JavaScript de mon programme Python, avec les mêmes messages et règles.'},
+ tags:['Python','Conditions','try / except']},
+{id:'pyquiz',st:'built',code:'Python | terminal program',
+ en:{t:'Multiplication Quiz',s:'Ten random multiplication questions from 0 × 0 to 12 × 12, then your score out of 10. It runs right here.',p:['Uses random to pick both numbers for each question.','Shows the right answer when you get one wrong.','Asks again if you type something that isn’t a whole number.'],l:[['Code on GitHub','https://github.com/rayan-rehou/Python-Mini-Projects/blob/HEAD/multiplication_quiz.py']],n:'The browser version is a JavaScript copy of my Python program, with the same prompts and rules.'},
+ fr:{t:'Quiz de multiplication',s:'Dix questions de multiplication aléatoires, de 0 × 0 à 12 × 12, puis votre score sur 10. Il fonctionne ici.',p:['Utilise random pour choisir les deux nombres de chaque question.','Donne la bonne réponse quand on se trompe.','Redemande si on tape autre chose qu’un nombre entier.'],l:[['Code sur GitHub','https://github.com/rayan-rehou/Python-Mini-Projects/blob/HEAD/multiplication_quiz.py']],n:'La version navigateur est une copie en JavaScript de mon programme Python, avec les mêmes messages et règles.'},
+ tags:['Python','random','Loops']},
+{id:'pyguess',st:'built',code:'Python | terminal program',
+ en:{t:'Number Guessing Game',s:'The computer picks a number from 1 to 20 and you have six tries to find it, with “too high” and “too low” hints. It runs right here.',p:['Uses random to pick the secret number.','A while loop counts your tries and stops at six.','Gives a hint after each wrong guess.'],l:[['Code on GitHub','https://github.com/rayan-rehou/Python-Mini-Projects/blob/HEAD/number_guessing_game.py']],n:'The browser version is a JavaScript copy of my Python program, with the same prompts and rules.'},
+ fr:{t:'Jeu de devinette',s:'L’ordinateur choisit un nombre de 1 à 20 et vous avez six essais pour le trouver, avec des indices « trop haut » et « trop bas ». Il fonctionne ici.',p:['Utilise random pour choisir le nombre secret.','Une boucle while compte les essais et s’arrête à six.','Donne un indice après chaque mauvaise réponse.'],l:[['Code sur GitHub','https://github.com/rayan-rehou/Python-Mini-Projects/blob/HEAD/number_guessing_game.py']],n:'La version navigateur est une copie en JavaScript de mon programme Python, avec les mêmes messages et règles.'},
+ tags:['Python','random','while loops']},
+{id:'pyrps',st:'built',code:'Python | terminal program',
+ en:{t:'Rock Paper Scissors',s:'Play rock paper scissors against the computer, round after round. It runs right here.',p:['The computer picks its move with random.','Conditions decide who wins each round.','Invalid choices show a message and ask again.'],l:[['Code on GitHub','https://github.com/rayan-rehou/Python-Mini-Projects/blob/HEAD/rock_paper_scissors.py']],n:'The browser version is a JavaScript copy of my Python program, with the same prompts and rules.'},
+ fr:{t:'Roche-papier-ciseaux',s:'Jouez à roche-papier-ciseaux contre l’ordinateur, manche après manche. Il fonctionne ici.',p:['L’ordinateur choisit son coup avec random.','Des conditions décident qui gagne chaque manche.','Un choix invalide affiche un message et redemande.'],l:[['Code sur GitHub','https://github.com/rayan-rehou/Python-Mini-Projects/blob/HEAD/rock_paper_scissors.py']],n:'La version navigateur est une copie en JavaScript de mon programme Python, avec les mêmes messages et règles.'},
+ tags:['Python','random','Conditions']},
+{id:'pypass',st:'built',code:'Python | terminal program',
+ en:{t:'Password Generator',s:'Choose a length and get a random password made of letters, digits and symbols. It runs right here.',p:['Builds the password one character at a time with random.choice.','Uses a string of letters, digits and symbols as the character set.','Asks for the length before generating.'],l:[['Code on GitHub','https://github.com/rayan-rehou/Python-Mini-Projects/blob/HEAD/password_generator.py']],n:'The browser version is a JavaScript copy of my Python program, with the same prompts and rules.'},
+ fr:{t:'Générateur de mots de passe',s:'Choisissez une longueur et obtenez un mot de passe aléatoire fait de lettres, de chiffres et de symboles. Il fonctionne ici.',p:['Construit le mot de passe caractère par caractère avec random.choice.','Utilise une chaîne de lettres, chiffres et symboles comme jeu de caractères.','Demande la longueur avant de générer.'],l:[['Code sur GitHub','https://github.com/rayan-rehou/Python-Mini-Projects/blob/HEAD/password_generator.py']],n:'La version navigateur est une copie en JavaScript de mon programme Python, avec les mêmes messages et règles.'},
+ tags:['Python','Strings','random.choice']},
 {id:'gesture',st:'learn',code:'Python / CV | 2026',
  en:{t:'Hand-Gesture Controller',s:'A learning project to try computer vision: a Python program that tracks 21 hand landmarks from a webcam, with the idea of controlling media playback and volume. Hover a landmark, or try the planned gestures.',p:['Wrote a Python program that captures webcam frames with OpenCV.','Used MediaPipe to detect 21 hand landmarks (fingertips and joints) in real time.','Planned gesture controls, such as an open palm for play/pause and a pinch for volume.'],l:[],n:'Landmark tracking works. The gesture-to-media controls shown here were planned and aren’t finished.'},
  fr:{t:'Contrôleur par gestes de la main',s:'Un projet d’apprentissage pour essayer la vision par ordinateur : un programme Python qui suit 21 points de la main à la webcam, avec l’idée de contrôler la lecture et le volume. Survolez un point ou essayez les gestes prévus.',p:['Programme Python qui capture les images de la webcam avec OpenCV.','Détection de 21 points de la main (bouts des doigts et articulations) en temps réel avec MediaPipe.','Gestes prévus : main ouverte pour lecture/pause et pincement pour le volume.'],l:[],n:'Le suivi des points fonctionne. Les commandes par gestes présentées ici étaient prévues et ne sont pas terminées.'},
@@ -2190,7 +2230,50 @@ WIDGETS.led=box=>{
 /* Python mini projects: small console that runs JS copies of the Python programs */
 const rint=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const isDigits=s=>/^[0-9]+$/.test(s);
+const isF=s=>/^\s*[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?\s*$/.test(s);
+const pyS=x=>Number.isInteger(x)?x.toFixed(1):String(x);
 const PYPROGS={
+  calc:{t:'calculator.py',run:function*(p){
+    p('Welcome! This is a calculator!');p('\n1. Addition');p('2. Subtraction');p('3. Multiplication');p('4. Division');
+    const o=yield '\nChoose an option: ';
+    if(!/^\s*[+-]?\d+\s*$/.test(o)){p('Error! Please enter a valid number.')}
+    else{const op=parseInt(o,10);
+      if(op<1||op>4)p('Error! Please choose a valid option (1 to 4).');
+      else{const a=yield '\nEnter the first number: ';
+        if(!isF(a))p('Error! Please enter a valid number.');
+        else{const b=yield 'Enter the second number: ';
+          if(!isF(b))p('Error! Please enter a valid number.');
+          else{const x=parseFloat(a),y=parseFloat(b);
+            if(op===1)p('\nThe sum is '+pyS(x+y));else if(op===2)p('\nThe difference is '+pyS(x-y));else if(op===3)p('\nThe product is '+pyS(x*y));
+            else if(y!==0)p('\nThe quotient is '+pyS(x/y));else p('Error! Division by zero. Please try again.')}}}}
+    p('\nThanks for using this calculator!')}},
+  exp:{t:'expense_tracker.py',run:function*(p){
+    const ex=[];let total=0;p("Enter your expenses (type 'done' to stop)");
+    while(true){const name=yield '\nExpense name: ';if(name.toLowerCase()==='done')break;
+      const a=yield 'Amount: ';if(isF(a)){const v=parseFloat(a);ex.push([name,v]);total+=v}else p('Invalid amount. Please enter a number.')}
+    p('\nExpenses recorded:');ex.forEach(e=>p('- '+e[0]+': $'+e[1].toFixed(2)));p('Total: $'+total.toFixed(2))}},
+  inv:{t:'inventory_manager.py',run:function*(p){
+    const stock=new Map();
+    while(true){p('\n--- Menu ---');p('1. Add a product');p('2. Remove a product');p('3. Show the stock');p('4. Quit');
+      const c=yield 'Choice (1-4): ';
+      if(c==='1'){const name=(yield 'Name of the product to add: ').trim();const qt=(yield 'Quantity: ').trim();
+        if(!/^\d+$/.test(qt)){p('Invalid quantity. Enter a whole number.');continue}
+        stock.set(name,(stock.get(name)||0)+parseInt(qt,10));p('Product added.')}
+      else if(c==='2'){const name=(yield 'Name of the product to remove: ').trim();if(stock.has(name)){stock.delete(name);p('Product removed.')}else p('Product not found.')}
+      else if(c==='3'){if(!stock.size)p('The stock is empty.');else{p('\n--- Current stock ---');stock.forEach((n,k)=>p(k+': '+n))}}
+      else if(c==='4'){p('End of program.');break}
+      else p('Invalid choice. Try again.')}}},
+  lib:{t:'library_manager.py',run:function*(p){
+    const lib=[];
+    while(true){p('\n1. Add a book');p('2. Remove a book');p('3. Show the books');p('4. Quit');
+      const c=yield 'Choice (1-4): ';
+      if(c==='1'){const title=(yield '\nBook title: ').trim();const author=(yield 'Book author: ').trim();
+        if(!title||!author)p("The title and author can't be empty.");else{lib.push({title,author});p('Book added.')}}
+      else if(c==='2'){const t=(yield '\nTitle of the book to remove: ').trim();const i=lib.findIndex(b=>b.title.toLowerCase()===t.toLowerCase());
+        if(i>=0){lib.splice(i,1);p('Book removed.')}else p('Book not found.')}
+      else if(c==='3'){if(!lib.length)p('No books.');else{p('Available books:');lib.forEach(b=>p('- '+b.title+' by '+b.author))}}
+      else if(c==='4'){p('End of program.');break}
+      else p('Invalid choice.')}}},
   guess:{t:'number_guessing_game.py',run:function*(p){
     let count=0,guess=null;const name=yield "Hi! What's your name? ";
     const number=rint(1,20);
@@ -2220,26 +2303,38 @@ const PYPROGS={
       if(+ans===a*b){p('Well done!\n');score++}else p(`Wrong answer. ${a} x ${b} = ${a*b}\n`)}
     p('==========================');p(`Your score is ${score}/10.`);p('==========================')}}
 };
-WIDGETS.pymini=box=>{
+const pyTerm=(k,num)=>box=>{
   const fr=lang==='fr';
   const out=el('div',{class:'pyout','aria-live':'polite'});
   const prompt=el('span',{class:'pyprompt'});
   const inp=el('input',{type:'text',autocomplete:'off',spellcheck:'false','aria-label':fr?'Réponse au programme':'Answer to the program'});
   const form=el('form',{class:'pyin'},prompt,inp);
-  const seg=el('div',{class:'seg',role:'group','aria-label':fr?'Choisir un programme':'Choose a program'});
-  let it=null,cur=null;
+  let it=null;
   const p=t=>{out.append(el('div',{},t));out.scrollTop=out.scrollHeight};
-  function step(v){const r=it.next(v);if(r.done){it=null;prompt.textContent='';inp.disabled=true;p('');p(fr?'[Programme terminé · choisissez un programme pour recommencer]':'[Program finished · pick a program to run it again]');}
+  function step(v){const r=it.next(v);if(r.done){it=null;prompt.textContent='';inp.disabled=true;p('');p(fr?'[Programme terminé · cliquez sur Relancer pour recommencer]':'[Program finished · click Restart to run it again]');}
     else{let pr=r.value;while(pr.startsWith('\n')){p('');pr=pr.slice(1)}prompt.textContent=pr;inp.disabled=false;}}
-  function run(k){cur=k;out.replaceChildren(el('div',{class:'m'},'$ python '+PYPROGS[k].t));it=PYPROGS[k].run(p);step();
-    $$('button',seg).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));inp.focus({preventScroll:true})}
+  function run(){out.replaceChildren(el('div',{class:'m'},'$ python '+PYPROGS[k].t));it=PYPROGS[k].run(p);step();inp.focus({preventScroll:true})}
   form.addEventListener('submit',e=>{e.preventDefault();if(!it)return;const v=inp.value;inp.value='';p(prompt.textContent+v);step(v)});
-  [['guess',fr?'Devinette':'Guessing game'],['rps',fr?'Roche-papier-ciseaux':'Rock paper scissors'],['quiz',fr?'Quiz ×':'Multiplication quiz'],['pass',fr?'Mot de passe':'Password generator']]
-    .forEach(([k,t])=>seg.append(el('button',{type:'button','data-k':k,onclick:()=>run(k)},t)));
-  box.append(el('div',{class:'ctrl-row',style:'margin-bottom:10px'},seg),el('div',{class:'pycon'},out,form),
-    el('p',{class:'cap'},fr?'Les programmes sont en anglais. Essayez de taper des lettres à la place d’un nombre : ils affichent un message au lieu de planter.':'Try typing letters where a number is expected: the programs show a message instead of crashing.'));
-  out.replaceChildren(el('div',{class:'m'},fr?'Choisissez un programme ci-dessus pour le lancer.':'Pick a program above to run it.'));inp.disabled=true;
+  const again=el('button',{type:'button',onclick:run},fr?'Relancer':'Restart');
+  const cap=(fr?'Le programme est en anglais. ':'')+(num?(fr?'Essayez de taper des lettres à la place d’un nombre : il affiche un message au lieu de planter.':'Try typing letters where a number is expected: the program shows a message instead of crashing.'):(fr?'Tapez vos réponses comme dans un vrai terminal.':'Type your answers like in a real terminal.'));
+  box.append(el('div',{class:'ctrl-row',style:'margin-bottom:10px'},el('div',{class:'seg',role:'group'},again)),el('div',{class:'pycon'},out,form),el('p',{class:'cap'},cap));
+  run();
   cleanups.push(()=>{it=null});
+};
+WIDGETS.pyinv=pyTerm('inv',true);
+WIDGETS.pylib=pyTerm('lib',false);
+WIDGETS.pyexp=pyTerm('exp',true);
+WIDGETS.pycalc=pyTerm('calc',true);
+WIDGETS.pyquiz=pyTerm('quiz',true);
+WIDGETS.pyguess=pyTerm('guess',true);
+WIDGETS.pyrps=pyTerm('rps',false);
+WIDGETS.pypass=pyTerm('pass',true);
+WIDGETS.pyschool=box=>{
+  const fr=lang==='fr';let alive=true;
+  const pre=el('pre',{class:'inocode',style:'max-width:100%;padding:12px 16px;white-space:pre;border-radius:6px'},fr?'Chargement du code…':'Loading the code…');
+  box.append(pre,el('p',{class:'cap'},fr?'Le code complet de school_management_system.py, chargé depuis GitHub. Ce programme ne tourne pas dans le navigateur.':'The full code of school_management_system.py, loaded from GitHub. This one does not run in the browser.'));
+  cleanups.push(()=>{alive=false});
+  fetch('https://raw.githubusercontent.com/rayan-rehou/Python-Mini-Projects/HEAD/school_management_system.py').then(r=>r.ok?r.text():Promise.reject()).then(t=>{if(alive)pre.textContent=t}).catch(()=>{if(alive)pre.textContent=fr?'Impossible de charger le code. Voyez-le sur GitHub.':'Could not load the code. See it on GitHub.'});
 };
 
 /* ---------- misc ---------- */
